@@ -6,22 +6,27 @@ command: klayout
 finish-args:
   - --share=ipc
   - --share=network
-  - --socket=x11
   - --socket=wayland
+  - --socket=fallback-x11
   - --filesystem=host
   - --device=dri
 cleanup:
+  - /include
+  - /lib/pkgconfig
   - /share/doc
+  - /share/man
+  - '*.a'
+  - '*.la'
 modules:
   - name: libyaml
     sources:
       - type: archive
-        url: http://pyyaml.org/download/libyaml/yaml-0.2.5.tar.gz
+        url: https://pyyaml.org/download/libyaml/yaml-0.2.5.tar.gz
         sha256: c642ae9b75fee120b2d96c712538bd2cf283228d2337df2cf2988e3c02678ef4
         x-checker-data:
           type: html
           url: https://pyyaml.org/wiki/LibYAML
-          pattern: (http://pyyaml.org/download/libyaml/yaml-([\d\.]+)\.tar\.gz)
+          pattern: (https://pyyaml.org/download/libyaml/yaml-([\d\.]+)\.tar\.gz)
   - name: libssh2
     buildsystem: cmake-ninja
     config-opts:
@@ -55,6 +60,7 @@ modules:
   - name: ruby
     config-opts:
       - --enable-shared
+      - --disable-install-doc
     sources:
       - type: archive
         url: https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.gz
@@ -74,7 +80,8 @@ modules:
       - install -Dm644 de.klayout.KLayout.metainfo.xml ${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml
       - install -Dm644 etc/klayout.desktop ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop
       - install -Dm644 etc/logo.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
-      - desktop-file-edit --set-icon=${FLATPAK_ID} /app/share/applications/${FLATPAK_ID}.desktop
+      - desktop-file-edit --set-icon=${FLATPAK_ID} --set-key=StartupWMClass --set-value=klayout
+        ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop
     sources:
       - type: archive
         url: https://www.klayout.org/downloads/source/klayout-0.30.14.tar.gz
