@@ -51,8 +51,8 @@ modules:
       - -DUSE_THREADS:BOOL=ON
     sources:
       - type: archive
-        url: https://github.com/libgit2/libgit2/archive/v1.9.8/libgit2-1.9.8.tar.gz
-        sha256: 392a850a06ae1810364c0bbdf0c7c25c969a0b9191455a44c256b8c65d4fa4ff
+        url: https://github.com/libgit2/libgit2/archive/v2.0.0/libgit2-2.0.0.tar.gz
+        sha256: 8abf4c52a1494031a50ba2e9627027dee21a0c8b146b83b4c913eec21d9782f5
         x-checker-data:
           type: anitya
           project-id: 1627
@@ -63,8 +63,8 @@ modules:
       - --disable-install-doc
     sources:
       - type: archive
-        url: https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.gz
-        sha256: b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1
+        url: https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz
+        sha256: 26d71377347b7d8c608b562684ebdcd052737586da1b0891c4766ec65a6be2d3
         x-checker-data:
           type: html
           url: https://www.ruby-lang.org/en/downloads/
